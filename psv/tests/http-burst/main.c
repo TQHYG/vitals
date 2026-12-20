@@ -6,11 +6,11 @@
  * request still has a connection object of its own, as many games make them, and reuses the sockets
  * the template kept). Against tools/http_burst.sh's server
  * (the PS3's tests/http-burst/server.py), whose certificate a root signs that only
- * ux0:data/vitals/custom-certs.pem has with vitals (game.pem, loaded with sceHttpsLoadCert as a
+ * ur0:data/vitals/custom-certs.pem has with vitals (game.pem, loaded with sceHttpsLoadCert as a
  * game's own CA, is another CA), so every handshake looks its issuer up in the CA store as most
  * games' do; with Sony's libssl, game.pem is that root.
  *
- * Its folder, ux0:data/vitals-burst, has server.txt (the server's address, else 127.0.0.1: Vita3K's
+ * Its folder, ur0:data/vitals-burst, has server.txt (the server's address, else 127.0.0.1: Vita3K's
  * sockets are the host's), game.pem, and settings.txt when it's there, "<threads> <libssl's pool in
  * KB> <libhttp's pool in KB> [keep-alive, 0 or 1]" in place of THREADS and the pools' sizes. Its lines go to burst.txt
  * there, and to the TTY (Vita3K's log), each starting "burst: ": times in milliseconds, and the most
@@ -34,7 +34,7 @@
 #include <psp2/sysmodule.h>
 
 #define HOST "127.0.0.1"
-#define FOLDER "ux0:data/vitals-burst"
+#define FOLDER "ur0:data/vitals-burst"
 #define PORT 18443
 #define THREADS 8
 #define MOST_THREADS 64

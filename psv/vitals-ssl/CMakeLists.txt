@@ -68,7 +68,7 @@ foreach(line ${export_lines})
     target_link_options(vitals_libssl PRIVATE "-Wl,--undefined=${function}")
 endforeach()
 # vitals' certificate store is read through the kernel plugin's system call, from the stub its
-# build generates (no process but the kernel can open ux0:data/vitals/system). Where there's no
+# build generates (no process but the kernel can open ur0:data/vitals/system). Where there's no
 # kernel plugin (Vita3K, ../../vita3k), VITALS_USER_CALLS is the file that makes its calls in the
 # module itself instead
 if(VITALS_USER_CALLS)

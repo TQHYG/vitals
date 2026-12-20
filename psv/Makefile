@@ -14,7 +14,7 @@
 # Every debug level of the providers and redirect is built and packaged; the app switches between
 # them
 # Every CMake build also writes compile_commands.json, which .vscode uses for code navigation
-#   make upload-app         builds the app and puts its VPK in the Vita's ux0:data/vitals/, for
+#   make upload-app         builds the app and puts its VPK in the Vita's ur0:data/vitals/, for
 #                           VitaShell to install (tools/vita_comms.py)
 #   make plugin|ssl|http|browser|app [DEBUG=N]   one module (the PS3's names), with what it links first
 #   make http-burst         the burst's VPK (tests/http-burst), for tools/http_burst.sh
@@ -117,7 +117,7 @@ http-burst:
 	$(DOCKER) 'cmake -S tests/http-burst -B build/http-burst -DCMAKE_TOOLCHAIN_FILE=$$VITASDK/share/vita.toolchain.cmake -DCMAKE_BUILD_TYPE=Release && cmake --build build/http-burst --parallel $(CORES)'
 
 # The crypto timing (tests/crypto-timing): what a handshake's key exchange and signature checks cost on
-# the Vita; build/crypto-timing/vitals-timing.vpk, whose lines go to ux0:data/vitals-timing.txt
+# the Vita; build/crypto-timing/vitals-timing.vpk, whose lines go to ur0:data/vitals-timing.txt
 crypto-timing:
 	$(check_mode)
 	$(DOCKER) 'cmake -S tests/crypto-timing -B build/crypto-timing $(CRYPTO_CMAKE) -DCMAKE_TOOLCHAIN_FILE=$$VITASDK/share/vita.toolchain.cmake -DCMAKE_BUILD_TYPE=Release && cmake --build build/crypto-timing --parallel $(CORES)'

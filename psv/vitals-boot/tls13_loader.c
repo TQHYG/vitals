@@ -304,7 +304,7 @@ static int inject_target(SceUID pid, SceUID module_id, const char *provider_path
     int result;
     size_t slot = sizeof(in_flight) / sizeof(in_flight[0]);
 
-    /* Only vitals' own provider, from ux0:data/vitals/system */
+    /* Only vitals' own provider, from ur0:data/vitals/system */
     if (!ready || g_injection_mutex < 0 || pid <= 0 || module_id < 0 || provider_path == NULL ||
         strcmp(provider_path, file_path) != 0)
     {
@@ -359,7 +359,7 @@ static int inject_target(SceUID pid, SceUID module_id, const char *provider_path
         result = 0;
         goto cleanup;
     }
-    /* Both from ux0:data/vitals/system, in the system's view, not the process's: the engine
+    /* Both from ur0:data/vitals/system, in the system's view, not the process's: the engine
      * there is the one whose layout the provider hooks */
     result = -1;
     if (!target_matches(target, 0))

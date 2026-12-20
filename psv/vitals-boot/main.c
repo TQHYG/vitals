@@ -123,7 +123,7 @@ static SceUID load_for_pid_patched(SceUID pid, const char *path, uint32_t flags,
         module = MODULE_LIBSSL;
         path = g_replacement_modules[module];
     }
-    /* The browser engine: from ux0:data/vitals/system too, looked for at each load as libhttp is; its
+    /* The browser engine: from ur0:data/vitals/system too, looked for at each load as libhttp is; its
      * TLS is vitals-ssl's, so tls.off keeps Sony's engine and its own TLS */
     else if (vitals_browser_engine_request(path) && module_present(MODULE_COMPAT) && !switched_off(VITALS_TLS_OFF))
     {
@@ -218,7 +218,7 @@ int module_start(SceSize argc, const void *args)
     /* The start hook may already be running on another thread; its code must stay mapped */
     if (g_loader_hook_id < 0)
         VITALS_LOG("loader hook failed: 0x%08X", g_loader_hook_id);
-    /* The DNS rules (ux0:data/vitals/dns.txt), for every lookup in every process */
+    /* The DNS rules (ur0:data/vitals/dns.txt), for every lookup in every process */
     (void)vitals_dns_watch_start();
     return SCE_KERNEL_START_SUCCESS;
 

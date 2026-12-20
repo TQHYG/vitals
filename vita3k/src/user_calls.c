@@ -1,6 +1,6 @@
 /* The kernel plugin's five system calls (psv/vitals-boot/redirects.c and log_file.c), made in the
  * module itself for Vita3K, which runs no kernel plugin: there a game's process can open
- * ux0:data/vitals, so libssl and libhttp read vitals' files as the plugin would for them. Built into
+ * ur0:data/vitals, so libssl and libhttp read vitals' files as the plugin would for them. Built into
  * both modules in place of the plugin's stub (VITALS_USER_CALLS in their CMakeLists.txt). Each call
  * opens the files again, so an edit or a certificate update applies to the next request */
 
@@ -19,7 +19,7 @@
 /* SCE_ERROR_ERRNO_EINVAL, and ENOENT, as the plugin answers */
 #define USER_CALLS_INVALID ((int)0x80010016)
 #define USER_CALLS_NOT_FOUND ((int)0x80010002)
-#define LOGS_DIRECTORY "ux0:data/vitals/logs"
+#define LOGS_DIRECTORY "ur0:data/vitals/logs"
 #define LOG_PATH LOGS_DIRECTORY "/vitals.log"
 
 static int read_file(const char *path, unsigned int offset, void *buffer, unsigned int size)

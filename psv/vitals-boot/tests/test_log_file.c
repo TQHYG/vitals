@@ -20,13 +20,13 @@ static char file[0x40000], old_file[0x40000], console[1024];
 static size_t file_size, old_size;
 static int file_exists_now;
 
-#define LOG_PATH "ux0:data/vitals/logs/vitals.log"
+#define LOG_PATH "ur0:data/vitals/logs/vitals.log"
 #define OLD_PATH LOG_PATH ".old"
 
 int ksceIoGetstat(const char *path, SceIoStat *status)
 {
 	(void)status;
-	if (strcmp(path, "ux0:data") == 0)
+	if (strcmp(path, "ur0:data") == 0)
 		return mounted ? 0 : -1;
 	if (strcmp(path, VITALS_LOG_TO_FILE) == 0)
 		return flag ? 0 : -1;

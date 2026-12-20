@@ -220,7 +220,7 @@ static void test_routes(void) {
     assert(installed_load(0, libhttp_paths[0], 0, NULL) == -5);
     assert(finish_start(0) == 0 && injections == 0);
 
-    /* The browser engine from ux0:data/vitals/system, then vitals' provider from there too */
+    /* The browser engine from ur0:data/vitals/system, then vitals' provider from there too */
     reset();
     assert(installed_load(0, "wb0:/webcore/ScePsp2Compat.suprx", 0x8001, &options) == 88);
     assert(strcmp(selected_path, g_replacement_modules[MODULE_COMPAT]) == 0 && seen_flags == 0x8001);

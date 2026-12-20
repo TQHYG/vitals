@@ -172,7 +172,7 @@ void vitals_reboot(void)
 
 /* ---- the switches ---- */
 
-/* Each one's .off in ux0:data/vitals/flags, as the PS3's (vitals/switches.h), which the app writes
+/* Each one's .off in ur0:data/vitals/flags, as the PS3's (vitals/switches.h), which the app writes
  * and deletes and the kernel plugin reads; and resumption.fast and .off, which libssl asks the kernel
  * plugin for at sceSslInit (vitals_tls_options) */
 static const ConsoleSwitchState tls_states[] = {

@@ -1,12 +1,12 @@
 """The burst's Vita side, for tools/http_burst.sh: the same steps in Vita3K (its fs folder, on this
 machine) or on a Vita (over VitaShell's FTP server, as tools/vita_comms.py):
     burst.py vita3k|vita put <tls folder> <server address> [sony]
-                    ux0:data/vitals-burst/: server.txt (the server's address), game.pem (the unrelated
-                    CA); the root added to ux0:data/vitals/custom-certs.pem, which is kept in
+                    ur0:data/vitals-burst/: server.txt (the server's address), game.pem (the unrelated
+                    CA); the root added to ur0:data/vitals/custom-certs.pem, which is kept in
                     build/http-burst/kept/ first. With sony, game.pem is the root instead, as Sony's
                     libssl trusts no custom-certs.pem, and custom-certs.pem stays as it is
     burst.py vita3k|vita settings <threads> <libssl's pool in KB> <libhttp's in KB> [keep-alive 0|1] | none
-                    ux0:data/vitals-burst/settings.txt, which the burst reads in place of its own (8,
+                    ur0:data/vitals-burst/settings.txt, which the burst reads in place of its own (8,
                     512, 512)
     burst.py vita3k run <vpk> <out>
                     Vita3K installs the VPK and runs it in a plain window that closes with it; then
@@ -15,12 +15,12 @@ machine) or on a Vita (over VitaShell's FTP server, as tools/vita_comms.py):
                     waits for the burst, which is started by hand (its bubble, vitals burst), to write
                     its last line, then copies burst.txt to <out>
     burst.py vita upload <vpk>
-                    the VPK as ux0:data/vitals-burst/vitals-burst.vpk, for VitaShell to install
+                    the VPK as ur0:data/vitals-burst/vitals-burst.vpk, for VitaShell to install
     burst.py vita sony on|off
-                    the Options' tls.off and http.off in ux0:data/vitals/flags, so that games get Sony's
+                    the Options' tls.off and http.off in ur0:data/vitals/flags, so that games get Sony's
                     libssl and libhttp, or takes them out again
     burst.py vita3k|vita restore
-                    custom-certs.pem as it was, ux0:data/vitals-burst/ gone (the VPK too)
+                    custom-certs.pem as it was, ur0:data/vitals-burst/ gone (the VPK too)
 Vita3K's folder is VITA3K_FS, else macOS's default (~/Library/Application Support/Vita3K/Vita3K/fs);
 its program VITA3K, else /Applications/Vita3K.app/Contents/MacOS/Vita3K"""
 import ftplib
@@ -35,16 +35,16 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "..", "shared", "tools"))
 import console_ftp  # noqa: E402
 
-FOLDER = "ux0:data/vitals-burst"
-CUSTOM = "ux0:data/vitals/custom-certs.pem"
-SWITCHES = ("ux0:data/vitals/flags/tls.off", "ux0:data/vitals/flags/http.off")
+FOLDER = "ur0:data/vitals-burst"
+CUSTOM = "ur0:data/vitals/custom-certs.pem"
+SWITCHES = ("ur0:data/vitals/flags/tls.off", "ur0:data/vitals/flags/http.off")
 KEPT = os.path.join(ROOT, "build", "http-burst", "kept")
 TITLE = "VTLB00001"
 NAMES = ("server.txt", "game.pem", "burst.txt", "settings.txt", "vitals-burst.vpk")
 
 
 class Vita3K:
-    """Vita3K's fs folder: ux0:data/x is <fs>/ux0/data/x"""
+    """Vita3K's fs folder: ur0:data/x is <fs>/ux0/data/x"""
 
     name = "vita3k"
 
@@ -87,7 +87,7 @@ class Vita3K:
 
 
 class Vita:
-    """A Vita through VitaShell's FTP server: ux0:data/x is /ux0:/data/x, each command in its folder"""
+    """A Vita through VitaShell's FTP server: ur0:data/x is /ux0:/data/x, each command in its folder"""
 
     name = "vita"
 

@@ -1,6 +1,6 @@
 /* What a TLS handshake's public-key steps cost on the Vita (../../../shared/tests/crypto-timing),
  * with Mbed TLS built as vitals' libssl builds it: to weigh session resumption. Started by hand from
- * its bubble, "vitals timing"; its lines go to ux0:data/vitals-timing.txt, ending with "done" */
+ * its bubble, "vitals timing"; its lines go to ur0:data/vitals-timing.txt, ending with "done" */
 
 #include <stdarg.h>
 #include <stdint.h>
@@ -14,7 +14,7 @@
 #include "crypto_platform.h"
 #include "timing.h"
 
-#define OUT "ux0:data/vitals-timing.txt"
+#define OUT "ur0:data/vitals-timing.txt"
 
 static SceUID g_out = -1;
 
